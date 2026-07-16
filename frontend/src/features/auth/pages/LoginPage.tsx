@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { login } from "../services/authService";
 
 function LoginPage() {
 
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+    const navigate = useNavigate();
 
     const handleLogin = async () => {
 
@@ -13,6 +15,8 @@ function LoginPage() {
         const result = await login(username, password);
 
         console.log(result);
+        localStorage.setItem("isAuthenticated", "true");
+        navigate("/dashboard");
 
     } catch (error) {
 
